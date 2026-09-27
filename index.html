@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TernAwake | GPS Travel Alarm for Android</title>
+    <meta name="description" content="Download TernAwake. The smart GPS location-based travel alarm that wakes you up before reaching your destination. Sleep in peace, never miss your transit stop.">
+    <link rel="icon" type="image/svg+xml" href="ternawake_logo.svg">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <!-- Pure Open Sans Typography: Exactly matching the MAUI Application -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* TernAwake Brand Tokens */
+            --brand-green: #00C68D;
+            --brand-green-hover: #00A675;
+            --brand-green-tint: #ECFDF5;
+            --brand-green-text: #059669;
+
+            --brand-black: #0F172A;
+            --brand-slate-dark: #1E293B;
+            --brand-slate-body: #334155;
+            --brand-slate-muted: #64748B;
+            --brand-slate-light: #94A3B8;
+
+            --brand-gold: #F59E0B;
+            --brand-gold-tint: #FEF3C7;
+
+            --brand-blue: #0284C7;
+            --brand-blue-tint: #F0F9FF;
+
+            --brand-line: #E2E8F0;
+            --brand-bg: #FFFFFF;
+            --brand-surface: #F8FAFC;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Layout Grid */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* Navigation Header */
+        header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--brand-line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--brand-black);
+            flex-shrink: 0;
+        }
+
+        /* Fully Rounded Logo */
+        .logo-rounded {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px solid var(--brand-line);
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-rounded img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .nav-brand-title {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: var(--brand-black);
+        }
+
+        .nav-brand-title span {
+            color: var(--brand-green);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brand-slate-muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.15s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-black);
+        }
+
+        .btn-nav-download {
+            background-color: var(--brand-green);
+            color: #FFFFFF !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-nav-download:hover {
+            background-color: var(--brand-green-hover);
+        }
+
+        /* Editorial Hero Section (Un-boxed, Flowing, Purpose-Built) */
+        .hero {
+            padding: 64px 0 52px;
+            text-align: center;
+        }
+
+        /* Signature Large Circular Emblem (Matching HomePage.xaml) */
+        .hero-emblem {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--brand-line);
+            margin: 0 auto 24px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .hero-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: #F1F5F9;
+            color: var(--brand-slate-muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -1.6px;
+            line-height: 1.12;
+            color: var(--brand-black);
+            max-width: 780px;
+            margin: 0 auto 16px;
+        }
+
+        .hero-tagline {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--brand-green);
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: var(--brand-slate-muted);
+            max-width: 620px;
+            margin: 0 auto 34px;
+            line-height: 1.6;
+        }
+
+        /* Responsive Action Buttons */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn-download-main {
+            background-color: var(--brand-green);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 17px 34px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: background-color 0.15s;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .btn-download-main:hover {
+            background-color: var(--brand-green-hover);
+        }
+
+        .btn-learn-more {
+            background-color: transparent;
+            color: var(--brand-slate-body);
+            border: 1.5px solid var(--brand-line);
+            text-decoration: none;
+            padding: 16px 26px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: border-color 0.15s, background-color 0.15s;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .btn-learn-more:hover {
+            border-color: var(--brand-black);
+            background-color: var(--brand-surface);
+        }
+
+        .spec-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            font-size: 13px;
+            color: var(--brand-slate-muted);
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .spec-line span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .spec-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--brand-line);
+        }
+
+        /* Hairline Divider */
+        .hairline {
+            height: 1px;
+            background-color: var(--brand-line);
+            margin: 50px 0;
+            border: none;
+        }
+
+        /* UNIQUE SIGNATURE FEATURE: The Transit Journey Track */
+        .section-journey {
+            padding: 20px 0 50px;
+        }
+
+        .journey-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 44px;
+        }
+
+        .journey-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-black);
+            margin-bottom: 10px;
+        }
+
+        .journey-header p {
+            font-size: 15px;
+            color: var(--brand-slate-muted);
+        }
+
+        .journey-rail {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .journey-rail::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: repeating-linear-gradient(to right, var(--brand-green) 0, var(--brand-green) 12px, transparent 12px, transparent 20px);
+            z-index: 0;
+        }
+
+        .journey-node {
+            position: relative;
+            z-index: 1;
+            padding-top: 2px;
+        }
+
+        .node-pin {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid var(--brand-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--brand-black);
+        }
+
+        .node-pin.active {
+            border-color: var(--brand-green);
+            background: var(--brand-green);
+            color: #FFFFFF;
+        }
+
+        .journey-node h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--brand-black);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .journey-node p {
+            font-size: 13.5px;
+            color: var(--brand-slate-muted);
+            line-height: 1.55;
+        }
+
+        /* Tactile Live Instrument Showcase (Interactive Radius Demo) */
+        .instrument-section {
+            background-color: var(--brand-surface);
+            border-top: 1px solid var(--brand-line);
+            border-bottom: 1px solid var(--brand-line);
+            padding: 72px 0;
+        }
+
+        .instrument-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .instrument-copy h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            color: var(--brand-black);
+            margin-bottom: 16px;
+        }
+
+        .instrument-copy p {
+            font-size: 15.5px;
+            color: var(--brand-slate-body);
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+
+        .instrument-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .instrument-points li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--brand-slate-body);
+            font-weight: 600;
+        }
+
+        .check-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: var(--brand-green-tint);
+            color: var(--brand-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Tactile App Simulation Unit */
+        .tactile-unit {
+            background: #FFFFFF;
+            border: 1.5px solid var(--brand-line);
+            border-radius: 28px;
+            padding: 22px;
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .unit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .unit-brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .unit-brand-badge .logo-rounded {
+            width: 28px;
+            height: 28px;
+        }
+
+        .unit-title-text {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--brand-black);
+        }
+
+        .unit-status-chip {
+            background: var(--brand-green-tint);
+            color: var(--brand-green-text);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* Interactive Radius Selector Controls */
+        .radius-selector-area {
+            margin-bottom: 16px;
+        }
+
+        .radius-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .radius-caption {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--brand-slate-muted);
+            text-transform: uppercase;
+        }
+
+        .radius-chosen-display {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--brand-green);
+        }
+
+        .radius-pill-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .radius-btn {
+            background: #F1F5F9;
+            border: 1px solid transparent;
+            color: var(--brand-slate-body);
+            padding: 8px 0;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'Open Sans', sans-serif;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .radius-btn:hover {
+            border-color: var(--brand-line);
+            background: #FFFFFF;
+        }
+
+        .radius-btn.selected {
+            background: var(--brand-green);
+            color: #FFFFFF;
+            border-color: var(--brand-green);
+        }
+
+        /* Real-time Dynamic Trip Monitor Display */
+        .live-trip-card {
+            background: var(--brand-black);
+            border-radius: 20px;
+            padding: 18px;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .trip-tag-line {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--brand-slate-light);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .trip-place-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .trip-place-sub {
+            font-size: 12px;
+            color: var(--brand-slate-light);
+            line-height: 1.4;
+        }
+
+        /* 2-Metric Split */
+        .live-metrics-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric-cell-green {
+            background: var(--brand-green);
+            border-radius: 16px;
+            padding: 14px;
+            color: #FFFFFF;
+        }
+
+        .metric-cell-gold {
+            background: var(--brand-gold);
+            border-radius: 16px;
+            padding: 14px;
+            color: #FFFFFF;
+        }
+
+        .cell-head {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .cell-value {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+
+        .cell-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        /* Editorial Comparison */
+        .section-comparison {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .comparison-lead {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 50px;
+        }
+
+        .comparison-lead h2 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-black);
+            margin-bottom: 10px;
+        }
+
+        .comparison-lead p {
+            font-size: 15px;
+            color: var(--brand-slate-muted);
+        }
+
+        .comparison-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .comp-col h3 {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comp-col.flawed h3 {
+            color: #DC2626;
+        }
+
+        .comp-col.solution h3 {
+            color: var(--brand-green);
+        }
+
+        .comp-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .comp-list li {
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .comp-list li:last-child {
+            border-bottom: none;
+        }
+
+        .comp-list h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--brand-black);
+            margin-bottom: 4px;
+        }
+
+        .comp-list p {
+            font-size: 13.5px;
+            color: var(--brand-slate-muted);
+            line-height: 1.55;
+        }
+
+        /* Technical Architecture Section */
+        .section-tech {
+            padding: 72px 0;
+            background-color: var(--brand-surface);
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .tech-heading-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .tech-heading-row h2 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-black);
+        }
+
+        .tech-heading-row p {
+            font-size: 15.5px;
+            color: var(--brand-slate-muted);
+            max-width: 480px;
+        }
+
+        .tech-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tech-row {
+            display: grid;
+            grid-template-columns: 70px 1fr 1.6fr;
+            gap: 20px;
+            align-items: baseline;
+            padding: 24px 0;
+            border-top: 1px solid var(--brand-line);
+        }
+
+        .tech-num {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--brand-green);
+            letter-spacing: -0.5px;
+        }
+
+        .tech-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--brand-black);
+        }
+
+        .tech-desc {
+            font-size: 14px;
+            color: var(--brand-slate-muted);
+            line-height: 1.6;
+        }
+
+        /* Linear Installation Flow */
+        .section-install-flow {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .install-title {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .install-title h2 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .install-title p {
+            font-size: 15px;
+            color: var(--brand-slate-muted);
+        }
+
+        .install-stepline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 44px;
+        }
+
+        .step-item {
+            position: relative;
+        }
+
+        .step-index-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--brand-black);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .step-index-circle.primary {
+            background-color: var(--brand-green);
+        }
+
+        .step-item h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--brand-black);
+            margin-bottom: 6px;
+        }
+
+        .step-item p {
+            font-size: 13px;
+            color: var(--brand-slate-muted);
+            line-height: 1.55;
+        }
+
+        /* DIRECTLY COMPILED RELEASE BINARY BOX (Engineered for Mobile Precision) */
+        .binary-meta-bar {
+            background-color: var(--brand-surface);
+            border: 1px solid var(--brand-line);
+            border-radius: 18px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .meta-desc {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .meta-text-wrap {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .meta-desc h5 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--brand-black);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .meta-desc p {
+            font-size: 13px;
+            color: var(--brand-slate-muted);
+            line-height: 1.5;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .meta-desc code {
+            font-family: 'Open Sans', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-black);
+            background: #FFFFFF;
+            border: 1px solid var(--brand-line);
+            padding: 2px 7px;
+            border-radius: 6px;
+            word-break: break-all;
+            display: inline-block;
+            max-width: 100%;
+            vertical-align: middle;
+        }
+
+        .meta-chips {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .chip-outline {
+            background: #FFFFFF;
+            border: 1px solid var(--brand-line);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--brand-slate-body);
+            white-space: nowrap;
+        }
+
+        /* FAQ Typographic Layout */
+        .section-faq-fluid {
+            padding: 72px 0;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .faq-head {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .faq-head h2 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .faq-flow {
+            max-width: 740px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-unit {
+            padding: 22px 0;
+            border-top: 1px solid var(--brand-line);
+        }
+
+        .faq-unit:last-child {
+            border-bottom: 1px solid var(--brand-line);
+        }
+
+        .faq-unit h4 {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--brand-black);
+            margin-bottom: 6px;
+        }
+
+        .faq-unit p {
+            font-size: 14px;
+            color: var(--brand-slate-muted);
+            line-height: 1.65;
+        }
+
+        /* Bottom Callout */
+        .bottom-banner {
+            padding: 72px 0;
+            background-color: var(--brand-black);
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .bottom-banner .hero-emblem {
+            border-color: rgba(255, 255, 255, 0.15);
+            margin-bottom: 22px;
+        }
+
+        .bottom-banner h2 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .bottom-banner p {
+            font-size: 16px;
+            color: var(--brand-slate-light);
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            background: #FFFFFF;
+            font-size: 13px;
+            color: var(--brand-slate-muted);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--brand-black);
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        /* ========================================================
+           COMPREHENSIVE MOBILE RESPONSIVE ADAPTATIONS
+           ======================================================== */
+        @media (max-width: 900px) {
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .instrument-layout {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .comparison-columns {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .journey-rail {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .journey-rail::before {
+                display: none;
+            }
+
+            .install-stepline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Responsive Package Metadata Box */
+            .binary-meta-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px 16px;
+                gap: 16px;
+            }
+
+            .meta-desc {
+                width: 100%;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .meta-desc h5 {
+                font-size: 14.5px;
+            }
+
+            .meta-desc p {
+                font-size: 12.5px;
+                line-height: 1.55;
+            }
+
+            .meta-chips {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .chip-outline {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 18px;
+            }
+
+            /* Responsive Navbar */
+            .nav-inner {
+                height: 64px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .btn-nav-download {
+                padding: 8px 14px;
+                font-size: 13px;
+                gap: 6px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+                letter-spacing: -0.8px;
+            }
+
+            .hero-desc {
+                font-size: 15px;
+            }
+
+            /* Stacked Full-Width Buttons for Flawless Mobile Tapping */
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 380px;
+                margin: 0 auto 26px;
+                gap: 12px;
+            }
+
+            .btn-download-main {
+                width: 100%;
+                padding: 16px 20px;
+                font-size: 15px;
+                gap: 10px;
+            }
+
+            .btn-learn-more {
+                width: 100%;
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+
+            /* Bottom Banner Button */
+            .bottom-banner .btn-download-main {
+                width: 100%;
+                max-width: 380px;
+                padding: 16px 20px;
+                font-size: 15px;
+                margin: 0 auto;
+            }
+
+            .bottom-banner h2 {
+                font-size: 28px;
+            }
+
+            .install-stepline {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 14px;
+                text-align: center;
+            }
+
+            .radius-btn {
+                font-size: 11px;
+                padding: 7px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="nav-brand">
+                <div class="logo-rounded">
+                    <img src="ternawake_logo.svg" alt="TernAwake Logo">
+                </div>
+                <div class="nav-brand-title">Tern<span>Awake</span></div>
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#how-it-works">The Journey Flow</a></li>
+                    <li><a href="#interactive-demo">Radius Control</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <a href="TernAwake.apk" download="TernAwake.apk" class="btn-nav-download">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download APK</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Editorial Hero: The Arctic Tern & The Sleep Promise -->
+    <section class="hero">
+        <div class="container">
+            <!-- Full Size Circular Logo Medallion (From App HomePage) -->
+            <div class="hero-emblem">
+                <img src="ternawake_logo.svg" alt="TernAwake Circular Emblem">
+            </div>
+
+            <div class="hero-tag">Location Alarm &bull; Android 5.0 to 15</div>
+            
+            <h1 class="hero-title">Sleep. We'll wake you there.</h1>
+            <div class="hero-tagline">Never miss your stop again.</div>
+
+            <p class="hero-desc">
+                Named after the Arctic Tern—the bird that navigates the entire globe without getting lost. TernAwake monitors your journey distance in the background and rings only when you enter your arrival zone.
+            </p>
+
+            <div class="hero-actions">
+                <a href="TernAwake.apk" download="TernAwake.apk" class="btn-download-main" id="download">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download TernAwake APK</span>
+                </a>
+                <a href="#interactive-demo" class="btn-learn-more">
+                    <span>See How It Works</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="spec-line">
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                    Real-time Transit ETA
+                </span>
+                <div class="spec-dot"></div>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    100% Offline GPS Satellite Tracking
+                </span>
+                <div class="spec-dot"></div>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Zero Ads &bull; No Accounts Needed
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE JOURNEY FLOW (Fluid Linear Transit Flow, NOT Box Cards) -->
+    <section class="section-journey" id="how-it-works">
+        <div class="container">
+            <div class="journey-header">
+                <h2>The Worry-Free Transit Journey</h2>
+                <p>Designed around the actual rhythm of long-distance rail and bus travel.</p>
+            </div>
+
+            <div class="journey-rail">
+                <!-- Milestone 1 -->
+                <div class="journey-node">
+                    <div class="node-pin">01</div>
+                    <h3>Set Destination</h3>
+                    <p>Search any railway station, bus stop, or landmark via Google Places. Pick your arrival stop and set your wake buffer.</p>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="journey-node">
+                    <div class="node-pin active">02</div>
+                    <h3>Safe Nap Window</h3>
+                    <p>The app calculates road distance and travel speed, revealing your safe sleep minutes. Close your eyes and sleep deeply.</p>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="journey-node">
+                    <div class="node-pin">03</div>
+                    <h3>Proximity Perimeter</h3>
+                    <p>Even if the phone is asleep in your bag, the low-power GPS monitor watches for your vehicle entering the geofence.</p>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="journey-node">
+                    <div class="node-pin">04</div>
+                    <h3>Full-Screen Wake</h3>
+                    <p>The alarm bypasses lock screens and silence modes. You wake up with ample time to collect luggage and walk to the exit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE TACTILE INSTRUMENT (Live Radius Selector & Dynamic Trip Preview) -->
+    <section class="instrument-section" id="interactive-demo">
+        <div class="container">
+            <div class="instrument-layout">
+                
+                <!-- Left: Text Explaining Radius & Distance -->
+                <div class="instrument-copy">
+                    <h2>Choose How Early You Want to Wake Up</h2>
+                    <p>
+                        Some stops require 5 minutes to gather your jacket. Large railway junction stations require 20 minutes to navigate down sleeper coach corridors. Customize your wake perimeter to match your trip.
+                    </p>
+                    <ul class="instrument-points">
+                        <li>
+                            <div class="check-circle">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span>Adaptive distance geofencing from 250m to 10km</span>
+                        </li>
+                        <li>
+                            <div class="check-circle">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span>Calculates safe nap time before the alarm perimeter</span>
+                        </li>
+                        <li>
+                            <div class="check-circle">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <span>Ignores train schedule delays—rings on real location</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right: Tactile Device Simulation with Interactive Radii -->
+                <div>
+                    <div class="tactile-unit">
+                        <div class="unit-header">
+                            <div class="unit-brand-badge">
+                                <div class="logo-rounded">
+                                    <img src="ternawake_logo.svg" alt="Logo">
+                                </div>
+                                <span class="unit-title-text">TERNAWAKE GPS</span>
+                            </div>
+                            <span class="unit-status-chip">TRACKING ACTIVE</span>
+                        </div>
+
+                        <!-- Real App Step 4 Destination Card -->
+                        <div class="live-trip-card">
+                            <div class="trip-tag-line">DESTINATION LOCATION</div>
+                            <div class="trip-place-name">Vijayapura Central Station</div>
+                            <div class="trip-place-sub">7, Bagalkot Road, Vijayapura, Karnataka</div>
+                        </div>
+
+                        <!-- Dynamic Live Bento Metrics -->
+                        <div class="live-metrics-split" style="margin-bottom: 18px;">
+                            <div class="metric-cell-green">
+                                <div class="cell-head">TIME LEFT</div>
+                                <div class="cell-value" id="demo-time">28 min</div>
+                                <div class="cell-sub" id="demo-eta">ETA 07:45 AM</div>
+                            </div>
+                            <div class="metric-cell-gold">
+                                <div class="cell-head">DISTANCE</div>
+                                <div class="cell-value" id="demo-dist">850 m</div>
+                                <div class="cell-sub" id="demo-dist-sub">To wake zone</div>
+                            </div>
+                        </div>
+
+                        <!-- Tactile Radius Buttons (Clickable, dynamically updates the monitor!) -->
+                        <div class="radius-selector-area">
+                            <div class="radius-label-row">
+                                <span class="radius-caption">WAKE-UP ALARM RADIUS</span>
+                                <span class="radius-chosen-display" id="demo-radius-text">1.0 km Buffer</span>
+                            </div>
+                            <div class="radius-pill-row">
+                                <button type="button" class="radius-btn" onclick="selectRadius('250m', '250m Buffer', '31 min', 'ETA 07:48 AM', '1.6 km', 'To wake zone')">250m</button>
+                                <button type="button" class="radius-btn" onclick="selectRadius('500m', '500m Buffer', '30 min', 'ETA 07:47 AM', '1.3 km', 'To wake zone')">500m</button>
+                                <button type="button" class="radius-btn selected" onclick="selectRadius('1.0 km', '1.0 km Buffer', '28 min', 'ETA 07:45 AM', '850 m', 'To wake zone')">1.0 km</button>
+                                <button type="button" class="radius-btn" onclick="selectRadius('2.0 km', '2.0 km Buffer', '24 min', 'ETA 07:41 AM', '400 m', 'Approaching')">2.0 km</button>
+                                <button type="button" class="radius-btn" onclick="selectRadius('5.0 km', '5.0 km Buffer', '18 min', 'ETA 07:35 AM', 'Zone Entry', 'Alarm Active!')">5.0 km</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL COMPARISON: Clock Alarms vs. Physical Distance -->
+    <section class="section-comparison">
+        <div class="container">
+            <div class="comparison-lead">
+                <h2>Why Traditional Clock Alarms Fail Travelers</h2>
+                <p>Scheduled alarms are built for bedrooms, not vehicles moving across the landscape.</p>
+            </div>
+
+            <div class="comparison-columns">
+                <!-- Clock Alarm Flaws -->
+                <div class="comp-col flawed">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                        Standard Clock Alarms
+                    </h3>
+                    <ul class="comp-list">
+                        <li>
+                            <h4>Train Delayed at a Signal?</h4>
+                            <p>Your alarm sounds at 5:00 AM, but the train has been stationary 40 miles away. You lose precious hours of sleep in the dark.</p>
+                        </li>
+                        <li>
+                            <h4>Night Bus Driving Ahead of Schedule?</h4>
+                            <p>Empty night highways mean buses frequently arrive 45 minutes early. By the time your 6:00 AM alarm rings, you have overshot your stop.</p>
+                        </li>
+                        <li>
+                            <h4>Constant Anxiety & Light Sleep</h4>
+                            <p>You wake up every 20 minutes to check Google Maps or squint out train windows looking for station boards.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- TernAwake Solution -->
+                <div class="comp-col solution">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        TernAwake Proximity Trigger
+                    </h3>
+                    <ul class="comp-list">
+                        <li>
+                            <h4>Triggers Exclusively on GPS Distance</h4>
+                            <p>Whether your train is delayed by two hours or traveling at full speed, TernAwake triggers strictly when you reach your defined buffer.</p>
+                        </li>
+                        <li>
+                            <h4>Full-Screen Wake Intent</h4>
+                            <p>Engineered to break through Android Doze mode, deep battery sleep, and lock screens with full alarm audio volume.</p>
+                        </li>
+                        <li>
+                            <h4>True Peace of Mind</h4>
+                            <p>Close your eyes, wear earplugs, and rest without anxiety. You are guaranteed a wake-up call before your vehicle reaches your stop.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL ARCHITECTURE (Horizontal Editorial Rows, NO Cards) -->
+    <section class="section-tech">
+        <div class="container">
+            <div class="tech-heading-row">
+                <div>
+                    <h2>Engineered for High-Reliability Sleep</h2>
+                </div>
+                <p>Built with Android foreground lifecycle services designed to survive aggressive operating system memory cleaners.</p>
+            </div>
+
+            <div class="tech-rows">
+                <div class="tech-row">
+                    <div class="tech-num">01</div>
+                    <div class="tech-name">Hardware GPS Geofencing</div>
+                    <div class="tech-desc">Operates directly via onboard satellite GPS hardware. Once your destination is locked, proximity tracking functions in tunnels, rural plains, and mountain passes with zero cellular signal.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-num">02</div>
+                    <div class="tech-name">Adaptive Power Duty-Cycle</div>
+                    <div class="tech-desc">Intelligently conserves battery life. When your stop is 100 km away, polling intervals are spaced out. Location sampling accelerates only as you approach the final alarm perimeter.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-num">03</div>
+                    <div class="tech-name">High-Priority Audio Override</div>
+                    <div class="tech-desc">Utilizes Android alarm audio attributes, sounding through phone silence switches and overriding lock screens with an immediate high-visibility disarm screen.</div>
+                </div>
+                <div class="tech-row">
+                    <div class="tech-num">04</div>
+                    <div class="tech-name">Zero Server Telemetry</div>
+                    <div class="tech-desc">Your travels and locations are strictly private. Coordinates are processed entirely inside your local device memory and never transmitted to any external server.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINEAR INSTALLATION FLOW (Clean Connected Steps) -->
+    <section class="section-install-flow" id="installation">
+        <div class="container">
+            <div class="install-title">
+                <h2>Install on Android in 60 Seconds</h2>
+                <p>Direct APK distribution ensures you always have the latest, unbloated release.</p>
+            </div>
+
+            <div class="install-stepline">
+                <div class="step-item">
+                    <div class="step-index-circle primary">1</div>
+                    <h4>Download APK</h4>
+                    <p>Tap the download button using Chrome, Samsung Internet, or Firefox on your phone.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-index-circle">2</div>
+                    <h4>Open File</h4>
+                    <p>Tap the download notification or locate <code>TernAwake.apk</code> inside your <strong>Downloads</strong> app.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-index-circle">3</div>
+                    <h4>Allow Source</h4>
+                    <p>If prompted by Android security, tap <strong>Settings</strong> and enable <strong>Allow from this source</strong>.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-index-circle">4</div>
+                    <h4>Grant Background GPS</h4>
+                    <p>Select <strong>Allow all the time</strong> when asked for location so the alarm monitors distance while the screen is off.</p>
+                </div>
+            </div>
+
+            <!-- DIRECTLY COMPILED RELEASE BINARY BOX (Fully Responsive & Overflow-Safe) -->
+            <div class="binary-meta-bar">
+                <div class="meta-desc">
+                    <div class="logo-rounded" style="width:38px;height:38px;">
+                        <img src="ternawake_logo.svg" alt="Tern">
+                    </div>
+                    <div class="meta-text-wrap">
+                        <h5>Directly Compiled Release Binary</h5>
+                        <p>Package: <code>com.ternawake.app</code> &bull; Digitally Signed Release APK</p>
+                    </div>
+                </div>
+                <div class="meta-chips">
+                    <span class="chip-outline">Arm64 / ARMv7 / x86_64</span>
+                    <span class="chip-outline">SHA-256 Verified</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Typographic Hairline Layout, NO Boxes) -->
+    <section class="section-faq-fluid" id="faq">
+        <div class="container">
+            <div class="faq-head">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-flow">
+                <div class="faq-unit">
+                    <h4>Will the alarm wake me if my phone is locked or on silent?</h4>
+                    <p>Yes. TernAwake uses Android's dedicated alarm audio stream and foreground service with wake locks. It activates the screen and sounds the alarm at full volume even when the screen is locked and the phone is in deep sleep (Doze mode).</p>
+                </div>
+                <div class="faq-unit">
+                    <h4>Does proximity tracking work without internet connection?</h4>
+                    <p>Yes. Searching for a destination requires network connectivity, but once your destination is set, proximity monitoring operates via your phone's built-in hardware GPS satellite receiver, which works anywhere without mobile data.</p>
+                </div>
+                <div class="faq-unit">
+                    <h4>Does running background GPS drain battery on overnight trains?</h4>
+                    <p>TernAwake employs adaptive duty cycling. When you are far from your destination, satellite queries are spaced apart. The rate increases only as you enter the final kilometers, preserving battery across long journeys.</p>
+                </div>
+                <div class="faq-unit">
+                    <h4>How do I update to newer builds in the future?</h4>
+                    <p>Simply download the new APK from this page and tap install. Android updates the existing application smoothly while preserving all your saved favorite locations and settings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM ACTION CALLOUT -->
+    <section class="bottom-banner">
+        <div class="container">
+            <div class="hero-emblem" style="width: 84px; height: 84px;">
+                <img src="ternawake_logo.svg" alt="TernAwake Circular Emblem">
+            </div>
+            <h2>Sleep in Peace. Arrive on Time.</h2>
+            <p>Download TernAwake now and experience travel without station anxiety.</p>
+            <a href="TernAwake.apk" download="TernAwake.apk" class="btn-download-main">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download TernAwake APK</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo-rounded" style="width: 26px; height: 26px;">
+                    <img src="ternawake_logo.svg" alt="TernAwake Logo">
+                </div>
+                <span>TernAwake</span>
+            </div>
+            <div>
+                &copy; 2026 TernAwake. GPS Location Travel Alarm for Android.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Radius Script -->
+    <script>
+        function selectRadius(val, display, time, eta, dist, distSub) {
+            document.querySelectorAll('.radius-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            document.getElementById('demo-radius-text').textContent = display;
+            document.getElementById('demo-time').textContent = time;
+            document.getElementById('demo-eta').textContent = eta;
+            document.getElementById('demo-dist').textContent = dist;
+            document.getElementById('demo-dist-sub').textContent = distSub;
+        }
+    </script>
+
+</body>
+</html>
